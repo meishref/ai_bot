@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuralChat | AI Assistant</title>
+    <meta name="description" content="NeuralChat — a sleek, smart AI assistant powered by OpenAI and HuggingFace.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Ambient background blobs -->
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+
+    <!-- ========== APP SHELL ========== -->
+    <div class="app-shell">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                    </div>
+                    <span>NeuralChat</span>
+                </div>
+                <button class="icon-btn sidebar-toggle-btn" id="sidebar-close-btn" title="Close sidebar">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+
+            <button class="new-chat-btn" id="new-chat-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                New Conversation
+            </button>
+
+            <div class="sidebar-section-label">Settings</div>
+
+            <div class="model-selector-wrap">
+                <label class="sidebar-label" for="model">AI Model</label>
+                <div class="select-wrapper">
+                    <select id="model">
+                        <option value="openai">⚡ OpenAI (auto)</option>
+                        <option value="hf">🤗 HuggingFace (Mistral-7B)</option>
+                    </select>
+                    <svg class="select-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                </div>
+            </div>
+
+            <div class="toggle-wrap">
+                <label class="toggle-label" for="use-tools">
+                    <span>Web Search</span>
+                    <small>OpenAI only</small>
+                </label>
+                <label class="switch">
+                    <input id="use-tools" type="checkbox">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="status-pill" id="status-pill">
+                    <span class="status-dot"></span>
+                    <span id="chat-status">Ready</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN CHAT AREA -->
+        <main class="chat-main">
+
+            <!-- Top bar -->
+            <div class="topbar">
+                <button class="icon-btn" id="sidebar-open-btn" title="Open sidebar">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+                <div class="topbar-title">
+                    <div class="topbar-logo-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                    </div>
+                    <span>NeuralChat</span>
+                </div>
+                <button class="icon-btn" id="reset-chat-btn" title="Clear conversation">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.46"/></svg>
+                </button>
+            </div>
+
+            <!-- Messages area -->
+            <div class="messages-area" id="chat-box">
+                <!-- Empty state -->
+                <div class="empty-state" id="empty-state">
+                    <div class="empty-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                    </div>
+                    <h2>How can I help you today?</h2>
+                    <p>Ask me anything — writing, code, analysis, or just a chat.</p>
+                    <div class="suggestion-chips">
+                        <button class="chip" data-prompt="Explain quantum computing in simple terms">💡 Explain quantum computing</button>
+                        <button class="chip" data-prompt="Write a Python function to sort a list of dicts by a key">🐍 Python sorting snippet</button>
+                        <button class="chip" data-prompt="Give me 5 creative startup ideas for 2025">🚀 Startup ideas 2025</button>
+                        <button class="chip" data-prompt="What are the best practices for REST API design?">🔌 REST API best practices</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input row -->
+            <div class="input-area">
+                <div class="input-box">
+                    <textarea
+                        id="user-input"
+                        placeholder="Message NeuralChat..."
+                        rows="1"
+                        autocomplete="off"
+                        spellcheck="true"
+                    ></textarea>
+                    <button id="send-btn" class="send-btn" title="Send message" disabled>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="22" y1="2" x2="11" y2="13"/>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                        </svg>
+                    </button>
+                </div>
+                <p class="input-hint">Press <kbd>Enter</kbd> to send · <kbd>Shift+Enter</kbd> for new line</p>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
